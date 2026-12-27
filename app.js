@@ -14,4 +14,4 @@ console.log('data geladen', data.length);
 
 const server = http.createServer(maakRoutes(data, SITE_CODE));
 server.listen(3000);
-console.log('server draait, code ' + SITE_CODE);
+console.log('server draait');

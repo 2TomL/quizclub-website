@@ -33,7 +33,7 @@ npm install
 cp .env.example .env
 ```
 
-Zet in `.env` de code van de club achter `SITE_CODE=` (de code staat in `NOTES.txt`). Commit `.env` nooit. Start dan de server:
+Zet in `.env` de code van de club achter `SITE_CODE=` (vraag de code aan de beheerder; ze staat niet in git). Commit `.env` nooit. Start dan de server:
 
 ```
 npm start
@@ -62,7 +62,8 @@ De tests starten de app op een vrije poort met eigen testdata, dus een draaiende
 | `src/data.js` | `scores.json` en `uitslagen.csv` lezen |
 | `src/paginas.js` | HTML van de pagina's |
 | `src/routes.js` | URL's koppelen aan pagina's en bestanden |
-| `test/` | tests van de quizregels |
+| `public/` | stijl, winterthema en zoekscript |
+| `test/` | tests van de quizregels, het zoeken en de beveiliging |
 | `docs/beslissingen/` | decision records |
 
 ## Regels van de quiz
@@ -77,7 +78,11 @@ De tests starten de app op een vrije poort met eigen testdata, dus een draaiende
 
 ## Publiceren
 
-Ga naar `/admin/publiceer`. De pagina meldt dat de uitslag verstuurd is, maar de code verstuurt nog niets. De pagina is niet beveiligd en de clubcode verschijnt in de serverlog.
+Ga naar `/admin/publiceer` en vul de clubcode in. Het formulier verstuurt de code met POST; een ongeldige code geeft 403. Er wordt nog niets naar de website van de club gestuurd. De server gebruikt gewone HTTP, dus zet hem niet zonder HTTPS op het internet.
+
+## Winterthema
+
+Het thema van De Slimme Uil staat in `public/winter.css` (bron: `extra/thema-winter/`).
 
 ## AI-gebruik
 

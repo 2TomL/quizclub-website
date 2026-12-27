@@ -14,4 +14,4 @@ Alle code stond in `app.js`. Berekeningen, data, HTML en routes liepen door elka
 
 - De quizregels staan op één plek en zijn los leesbaar.
 - Bestandspaden blijven relatief aan de werkmap, dus start de app vanuit de projectmap.
-- HTML wordt nog met tekst samengesteld en namen worden niet ge-escaped.
+- HTML wordt nog met tekst samengesteld, dus dynamische tekst moet altijd door `escape` in `src/paginas.js`.
