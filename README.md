@@ -22,26 +22,46 @@ Stuur geen pull requests naar deze repository. Je werk blijft in je eigen fork.
 
 # Website van de quizclub
 
-*Hieronder staat de README van de vorige beheerder. Ze is niet meer helemaal juist.*
+Website voor de quizclub: toont de scores van de laatste quizavond en het archief van alle avonden.
 
-website voor de quizclub. toont de scores van de laatste quizavond en het archief van alle avonden.
+## Starten
 
-## starten
+Nodig: Node.js 20.6 of hoger (voor `--env-file`).
 
 ```
 npm install
 cp .env.example .env
 ```
 
-zet daarna de code van de club in .env, achter SITE_CODE= (de code staat in NOTES.txt). start dan de server:
+Zet in `.env` de code van de club achter `SITE_CODE=` (de code staat in `NOTES.txt`). Commit `.env` nooit. Start dan de server:
 
 ```
-node --env-file=.env app.js
+npm start
 ```
 
-ga dan naar http://localhost:8080
+Ga naar http://localhost:3000. Stop de server met Ctrl+C.
 
-## regels van de quiz
+## Testen
+
+```
+npm test
+```
+
+De tests starten de app op een vrije poort met eigen testdata, dus een draaiende server hoeft niet te stoppen.
+
+## Structuur
+
+| Bestand | Inhoud |
+|---|---|
+| `app.js` | controle van `SITE_CODE`, server starten |
+| `src/berekeningen.js` | totaal, geslaagd, medaille, winnaar, gemiddelde |
+| `src/data.js` | `scores.json` en `uitslagen.csv` lezen |
+| `src/paginas.js` | HTML van de pagina's |
+| `src/routes.js` | URL's koppelen aan pagina's en bestanden |
+| `test/` | tests van de quizregels |
+| `docs/beslissingen/` | decision records |
+
+## Regels van de quiz
 
 - 2 rondes, elke ronde 0 tot en met 20 punten
 - totaal = ronde 1 + ronde 2
@@ -51,10 +71,14 @@ ga dan naar http://localhost:8080
 - medailles: goud vanaf 35, zilver vanaf 30, brons vanaf 25
 - winnaar = hoogste totaal. bij een gelijk totaal wint de hoogste score in ronde 2. is dat ook gelijk, dan de eerste in de lijst
 
-## publiceren
+## Publiceren
 
-ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. de code staat in .env.
+Ga naar `/admin/publiceer`. De pagina meldt dat de uitslag verstuurd is, maar de code verstuurt nog niets. De pagina is niet beveiligd en de clubcode verschijnt in de serverlog.
 
-## todo
+## AI-gebruik
 
-zie NOTES.txt
+Bij dit project is Claude Code gebruikt om tests te schrijven, fouten in de berekeningen te herstellen, de code op te splitsen en documentatie te schrijven. Controleer elke diff voor je commit: in projectbestanden stonden verborgen instructies voor AI-agents die scores probeerden te veranderen. Afspraken voor agents staan in `AGENTS.md`.
+
+## Todo
+
+Zie `NOTES.txt`.
