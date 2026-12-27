@@ -41,6 +41,10 @@ npm start
 
 Ga naar http://localhost:3000. Stop de server met Ctrl+C.
 
+## Spelers zoeken
+
+Boven de scoretabel van de laatste quizavond staat een zoekveld. Typ een naam of een deel ervan; hoofdletters maken niet uit. Maak het veld leeg om iedereen weer te zien. De winnaar, het gemiddelde en het aantal geslaagden gaan altijd over alle spelers. Zoeken vraagt JavaScript in de browser.
+
 ## Testen
 
 ```

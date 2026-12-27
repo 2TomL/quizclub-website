@@ -24,6 +24,8 @@ export function maakRoutes(data, siteCode) {
       stuur(res, html, publiceerPagina());
     } else if (url.pathname == '/lib/confetti.js') {
       stuur(res, 'text/javascript', fs.readFileSync('lib/confetti.js'));
+    } else if (url.pathname == '/zoek.js') {
+      stuur(res, 'text/javascript', fs.readFileSync('public/zoek.js'));
     } else if (url.pathname == '/style.css') {
       stuur(res, 'text/css', fs.readFileSync('public/style.css'));
     } else {

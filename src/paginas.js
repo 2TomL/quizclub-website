@@ -13,7 +13,8 @@ function voet() {
 export function uitslagPagina(data) {
   let html = kop('Quizavond december');
   html += '<h1>Quizavond december</h1>';
-  html += '<table><tr><th>Naam</th><th>Ronde 1</th><th>Ronde 2</th><th>Totaal</th><th>Medaille</th></tr>';
+  html += '<p><label for="zoek">Zoek speler</label> <input type="search" id="zoek" autocomplete="off"></p>';
+  html += '<table id="scores"><tr><th>Naam</th><th>Ronde 1</th><th>Ronde 2</th><th>Totaal</th><th>Medaille</th></tr>';
   let aantalGeslaagd = 0;
   for (const p of data) {
     const t = getTot(p);
@@ -27,6 +28,7 @@ export function uitslagPagina(data) {
   html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTot(w) + ')</p>';
   html += '<p>Geslaagd: ' + aantalGeslaagd + ' van ' + data.length + '</p>';
   html += '<p>Gemiddelde: ' + gemiddelde(data) + '</p>';
+  html += '<script src="/zoek.js"></script>';
   // confetti voor de winnaar!!
   html += '<script src="/lib/confetti.js"></script><script>feestregen();</script>';
   return html + voet();
